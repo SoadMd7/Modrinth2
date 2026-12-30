@@ -1,0 +1,147 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Modrinth2 - Minecraft Plugins</title>
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;
+ background:#101914;
+ color:white;
+ font-family:Arial,sans-serif;
+}
+header{
+ padding:20px;
+ background:#17241c;
+ border-bottom:1px solid #294333;
+ display:flex;
+ justify-content:space-between;
+ align-items:center;
+}
+.logo{font-size:25px;font-weight:bold;color:#35d07f}
+nav a{color:white;text-decoration:none;margin-left:15px}
+.hero{
+ text-align:center;
+ padding:75px 20px;
+ background:radial-gradient(#225b39,#101914);
+}
+.hero h1{font-size:42px}
+.hero p{color:#b5c9bc}
+.search{
+ max-width:550px;
+ width:100%;
+ padding:15px;
+ border-radius:12px;
+ border:1px solid #35d07f;
+ background:#203329;
+ color:white;
+ font-size:16px;
+}
+button{
+ background:#35d07f;
+ border:0;
+ padding:12px 20px;
+ border-radius:9px;
+ font-weight:bold;
+ cursor:pointer;
+}
+main{max-width:1000px;margin:35px auto;padding:15px}
+h2{color:#35d07f}
+.plugins{
+ display:grid;
+ grid-template-columns:repeat(auto-fit,minmax(230px,1fr));
+ gap:20px;
+}
+.card{
+ background:#17241c;
+ padding:20px;
+ border:1px solid #294333;
+ border-radius:15px;
+}
+.card h3{margin-top:0}
+.card p{color:#b5c9bc}
+.download{
+ display:inline-block;
+ background:#35d07f;
+ color:#101914;
+ padding:10px 15px;
+ border-radius:8px;
+ text-decoration:none;
+ font-weight:bold;
+}
+footer{
+ text-align:center;
+ padding:25px;
+ color:#9db3a3;
+ border-top:1px solid #294333;
+ margin-top:40px;
+}
+</style>
+</head>
+<body>
+
+<header>
+ <div class="logo">🟢 Modrinth2</div>
+ <nav>
+  <a href="#">Home</a>
+  <a href="#plugins">Plugins</a>
+ </nav>
+</header>
+
+<section class="hero">
+ <h1>Discover Minecraft Plugins</h1>
+ <p>Find the best plugins for your Minecraft server!</p>
+ <input class="search" id="search"
+ placeholder="Search plugins..."
+ oninput="searchPlugins()">
+</section>
+
+<main id="plugins">
+ <h2>🔥 Featured Plugins</h2>
+ <div class="plugins">
+
+  <div class="card">
+   <h3>❤️ Lifesteal SMP</h3>
+   <p>A heart stealing plugin for your SMP server.</p>
+   <p>Version: 1.21</p>
+   <a class="download" href="#">Download</a>
+  </div>
+
+  <div class="card">
+   <h3>🤖 FancyNPCs</h3>
+   <p>Create amazing NPCs in your Minecraft world.</p>
+   <p>Version: 1.21</p>
+   <a class="download" href="#">Download</a>
+  </div>
+
+  <div class="card">
+   <h3>⚔️ PvP Plugin</h3>
+   <p>Make your server PvP experience better.</p>
+   <p>Version: 1.21</p>
+   <a class="download" href="#">Download</a>
+  </div>
+
+ </div>
+</main>
+
+<footer>
+ <p>© 2026 Modrinth2</p>
+ <p>Made for Minecraft Community ❤️</p>
+</footer>
+
+<script>
+function searchPlugins(){
+ let input=document.getElementById("search").value.toLowerCase();
+ let cards=document.querySelectorAll(".card");
+ cards.forEach(card=>{
+  card.style.display=card.innerText.toLowerCase().includes(input)
+   ?"block":"none";
+ });
+}
+</script>
+
+</body>
+</html>
